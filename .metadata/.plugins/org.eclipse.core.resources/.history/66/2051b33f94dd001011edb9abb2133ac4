@@ -1,0 +1,22 @@
+spring.application.name=RestaurantManagement
+
+server.port=0
+
+spring.profiles.active=prod
+
+#we need to add this above property to work with different profiles
+
+spring.config.import=optional:configserver:http://localhost:8888
+
+#we need to add this above property when we are working with Config server along its dependency
+
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+eureks.client.service-url.defaultZone=http://localhost:8761/eureka/
+
+eureka.instance.instance-id=${spring.application.name}:${spring.instance.instance_id:${random.value}}
+
+management.endpoints.web.exposure.include=true
+
+management.endpoints.web.exposure.include=*
+
